@@ -1,0 +1,53 @@
+location_code,location_name,location_type,geo_id
+2840,United States,Country,US
+21132,"Alaska,United States",State,US-AK
+21133,"Alabama,United States",State,US-AL
+21135,"Arkansas,United States",State,US-AR
+21136,"Arizona,United States",State,US-AZ
+21137,"California,United States",State,US-CA
+21138,"Colorado,United States",State,US-CO
+21139,"Connecticut,United States",State,US-CT
+21140,"District of Columbia,United States",State,US-DC
+21141,"Delaware,United States",State,US-DE
+21142,"Florida,United States",State,US-FL
+21143,"Georgia,United States",State,US-GA
+21144,"Hawaii,United States",State,US-HI
+21145,"Iowa,United States",State,US-IA
+21146,"Idaho,United States",State,US-ID
+21147,"Illinois,United States",State,US-IL
+21148,"Indiana,United States",State,US-IN
+21149,"Kansas,United States",State,US-KS
+21150,"Kentucky,United States",State,US-KY
+21151,"Louisiana,United States",State,US-LA
+21152,"Massachusetts,United States",State,US-MA
+21153,"Maryland,United States",State,US-MD
+21154,"Maine,United States",State,US-ME
+21155,"Michigan,United States",State,US-MI
+21156,"Minnesota,United States",State,US-MN
+21157,"Missouri,United States",State,US-MO
+21158,"Mississippi,United States",State,US-MS
+21159,"Montana,United States",State,US-MT
+21160,"North Carolina,United States",State,US-NC
+21161,"North Dakota,United States",State,US-ND
+21162,"Nebraska,United States",State,US-NE
+21163,"New Hampshire,United States",State,US-NH
+21164,"New Jersey,United States",State,US-NJ
+21165,"New Mexico,United States",State,US-NM
+21166,"Nevada,United States",State,US-NV
+21167,"New York,United States",State,US-NY
+21168,"Ohio,United States",State,US-OH
+21169,"Oklahoma,United States",State,US-OK
+21170,"Oregon,United States",State,US-OR
+21171,"Pennsylvania,United States",State,US-PA
+21172,"Rhode Island,United States",State,US-RI
+21173,"South Carolina,United States",State,US-SC
+21174,"South Dakota,United States",State,US-SD
+21175,"Tennessee,United States",State,US-TN
+21176,"Texas,United States",State,US-TX
+21177,"Utah,United States",State,US-UT
+21178,"Virginia,United States",State,US-VA
+21179,"Vermont,United States",State,US-VT
+21180,"Washington,United States",State,US-WA
+21182,"Wisconsin,United States",State,US-WI
+21183,"West Virginia,United States",State,US-WV
+21184,"Wyoming,United States",State,US-WY

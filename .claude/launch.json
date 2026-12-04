@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web", "url": "http://localhost:5173", "port": 5173 },
+    { "name": "api", "url": "http://localhost:8000", "port": 8000 }
+  ]
+}
