@@ -321,8 +321,10 @@ def national(term: str):
 
 
 from .dma import router as dma_router  # noqa: E402
+from .locate import router as locate_router  # noqa: E402
 
 app.include_router(dma_router)
+app.include_router(locate_router)
 
 # Serve the built React app, if present (npm run build -> frontend/dist).
 DIST = ROOT / "frontend" / "dist"

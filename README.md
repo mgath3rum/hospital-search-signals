@@ -23,14 +23,15 @@ searching. 48 topics are defined in [backend/htm/topics.py](backend/htm/topics.p
 
 ## The app
 
-1. **Pick your media market** (type a city/state or click the map; remembered in the browser).
+1. **Find your media market:** enter the hospital's address. The US Census Bureau geocoder places it (falling back to
+   the ZIP code or city against the CMS hospital list), the map zooms to that market, then opens its page. You can also
+   type a market name or click the map; the choice is remembered in the browser.
 2. **Market page:**
    - hospital load: all-cause bed occupancy now and forecast
    - expected extra admissions next week by issue
    - "What people here are searching for": issues ranked by surge or by share, each with what the model expects and how
      trustworthy that is
    - click an issue for its chart: searches against the outcome it's trained on, held-out calls and forecast
-   - your hospital: its usual share of the market's patients per issue, and its share of the expected extra admissions
 3. **Surge map:** where a chosen issue is surging across all markets.
 4. **How it's tested:** skill of every forecaster with and without searches, and the borrowed search effects.
 

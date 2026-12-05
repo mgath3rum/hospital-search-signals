@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api, MODEL_LABELS, type DmaOutlook, type OutlookTopic } from '../api'
 import Sparkline from '../components/Sparkline'
 import TopicChart from '../components/TopicChart'
@@ -14,6 +14,7 @@ export default function DmaDashboard() {
   const { code = '' } = useParams()
   const dma = Number(code)
   const nav = useNavigate()
+  const arrived = (useLocation().state as { arrived?: boolean } | null)?.arrived ?? false
   const d = useLoad(() => api.outlook(dma), [dma])
   const list = useLoad(() => api.dmas(), [])
   const [selected, setSelected] = useState<string | null>(null)
@@ -28,7 +29,7 @@ export default function DmaDashboard() {
   const focus = selected ?? surging[0]?.topic
 
   return (
-    <div className="page dash">
+    <div className={`page dash ${arrived ? 'arrive' : ''}`}>
       <header className="dash-head">
         <div>
           <h1>{o.dma.name}</h1>

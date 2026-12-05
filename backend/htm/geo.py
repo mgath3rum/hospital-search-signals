@@ -69,10 +69,15 @@ def dma_shapes() -> dict[int, MultiPolygon]:
     return shapes
 
 
+# The community boundary file swaps the labels of these two markets (the shapes are right).
+NAME_FIX = {538: "Rochester, NY", 611: "Rochester, MN-Mason City, IA-Austin, MN"}
+
+
 def dma_names() -> pd.DataFrame:
     tv = json.loads((DMA_DIR / "tv.json").read_text())
     topo = json.loads((DMA_DIR / "nielsentopo.json").read_text())
     long_names = {int(g["id"]): g["properties"].get("dma1") for g in topo["objects"]["nielsen_dma"]["geometries"]}
+    long_names.update(NAME_FIX)
     rows = []
     for code, r in tv.items():
         c = int(code)

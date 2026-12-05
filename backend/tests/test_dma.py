@@ -59,3 +59,17 @@ def test_topic_detail_each_tier(key):
 def test_models_and_surge_map():
     assert client.get("/api/super/models").json()["info"]["series"]
     assert len(client.get("/api/surge-map", params={"topic": "flu"}).json()["values"]) == 206
+
+
+@built
+def test_locate_places_points_and_falls_back(monkeypatch):
+    from htm.api import locate
+    assert locate.dma_at(-71.0698, 42.3625) == 506      # Boston
+    assert locate.dma_at(-92.4666, 44.0225) == 611      # Rochester, MN
+    assert locate.dma_at(-150.0, 61.0) is None          # Alaska: no boundary
+    monkeypatch.setattr(locate, "geocode", lambda a: None)  # no network in tests
+    assert client.get("/api/locate", params={"address": "somewhere 36301"}).json()["dma"]["dma"] == 606
+    r = client.get("/api/locate", params={"address": "Dothan, AL"}).json()
+    assert r["dma"]["dma"] == 606 and r["method"] == "zip_or_city"
+    assert client.get("/api/locate", params={"address": "nowhere at all"}).status_code == 404
+    assert client.get("/api/dmas/611/outlook").json()["dma"]["name"].startswith("Rochester, MN")

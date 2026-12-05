@@ -83,6 +83,7 @@ export interface StateSummary {
 }
 
 export interface DMA { dma: number; name: string; rank: number; population: number; main_state: string; states: string }
+export interface LocateResult { dma: DMA; matched: string | null; point: { lon: number; lat: number } | null; method: 'address' | 'zip_or_city' }
 
 export interface OutlookTopic {
   dma: number; topic: string; label: string; group: string; group_label: string; tier: 1 | 2 | 4
@@ -154,7 +155,10 @@ async function get<T>(path: string, params?: Record<string, string | number | un
     ? '?' + new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)])).toString()
     : ''
   const res = await fetch(`/api${path}${qs}`)
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${path}`)
+  if (!res.ok) {
+    const detail = await res.json().then((b) => (typeof b?.detail === 'string' ? b.detail : null)).catch(() => null)
+    throw new Error(detail ?? `${res.status} ${res.statusText} for ${path}`)
+  }
   return res.json() as Promise<T>
 }
 
@@ -162,6 +166,7 @@ export const api = {
   meta: () => get<Meta>('/meta'),
   map: (p: { layer: string; target?: string; h?: number; condition?: string }) => get<MapLayer>('/map', p),
   dmas: () => get<{ dmas: DMA[] }>('/dmas'),
+  locate: (address: string) => get<LocateResult>('/locate', { address }),
   outlook: (dma: number) => get<DmaOutlook>(`/dmas/${dma}/outlook`),
   topic: (dma: number, key: string) => get<TopicDetail>(`/dmas/${dma}/topics/${key}`),
   dmaHospitals: (dma: number) => get<{ hospitals: DmaHospital[] }>(`/dmas/${dma}/hospitals`),
